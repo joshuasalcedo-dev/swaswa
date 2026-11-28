@@ -27,6 +27,11 @@
     <dependencies>
         <dependency>
             <groupId>io.joshuasalcedo.swaswa</groupId>
+            <artifactId>swaswa-core</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>io.joshuasalcedo.swaswa</groupId>
             <artifactId>swaswa-tailwind</artifactId>
             <version>${project.version}</version>
         </dependency>
@@ -37,7 +42,7 @@
         </dependency>
         <dependency>
             <groupId>io.joshuasalcedo.swaswa</groupId>
-            <artifactId>swaswa-shadcn</artifactId>
+            <artifactId>swaswa-component</artifactId>
             <version>${project.version}</version>
         </dependency>
         <dependency>
@@ -66,6 +71,23 @@
                 <artifactId>exec-maven-plugin</artifactId>
                 <executions>
                     <execution>
+                        <id>ffi-showcase</id>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                        <configuration>
+                            <executable>java</executable>
+                            <classpathScope>test</classpathScope>
+                            <arguments>
+                                <argument>--enable-native-access=ALL-UNNAMED</argument>
+                                <argument>-Dswaswa.webview.data=${project.build.directory}/webview-profile/showcase</argument>
+                                <argument>-classpath</argument>
+                                <classpath/>
+                                <argument>io.joshuasalcedo.swaswa.ffi.FfiShowcase</argument>
+                            </arguments>
+                        </configuration>
+                    </execution>
+                    <execution>
                         <id>tailwind-demo</id>
                         <goals>
                             <goal>exec</goal>
@@ -75,8 +97,6 @@
                             <arguments>
                                 <argument>--enable-native-access=ALL-UNNAMED</argument>
                                 <argument>-Xmx512m</argument>
-                                <!-- the JVM's own JIT, not GraalVM's: it needs much less memory -->
-                                <argument>-XX:-UseJVMCICompiler</argument>
                                 <argument>-Dswaswa.webview.data=${project.build.directory}/webview-profile/demo</argument>
                                 <argument>-classpath</argument>
                                 <classpath/>
@@ -94,8 +114,6 @@
                             <arguments>
                                 <argument>--enable-native-access=ALL-UNNAMED</argument>
                                 <argument>-Xmx512m</argument>
-                                <!-- the JVM's own JIT, not GraalVM's: it needs much less memory -->
-                                <argument>-XX:-UseJVMCICompiler</argument>
                                 <argument>-Dswaswa.webview.data=${project.build.directory}/webview-profile/demo</argument>
                                 <argument>-classpath</argument>
                                 <classpath/>
@@ -113,8 +131,6 @@
                             <arguments>
                                 <argument>--enable-native-access=ALL-UNNAMED</argument>
                                 <argument>-Xmx512m</argument>
-                                <!-- the JVM's own JIT, not GraalVM's: it needs much less memory -->
-                                <argument>-XX:-UseJVMCICompiler</argument>
                                 <argument>-Dswaswa.webview.data=${project.build.directory}/webview-profile/demo</argument>
                                 <argument>-classpath</argument>
                                 <classpath/>
@@ -132,8 +148,6 @@
                             <arguments>
                                 <argument>--enable-native-access=ALL-UNNAMED</argument>
                                 <argument>-Xmx512m</argument>
-                                <!-- the JVM's own JIT, not GraalVM's: it needs much less memory -->
-                                <argument>-XX:-UseJVMCICompiler</argument>
                                 <argument>-Dswaswa.webview.data=${project.build.directory}/webview-profile/demo</argument>
                                 <argument>-classpath</argument>
                                 <classpath/>
@@ -151,8 +165,6 @@
                             <arguments>
                                 <argument>--enable-native-access=ALL-UNNAMED</argument>
                                 <argument>-Xmx512m</argument>
-                                <!-- the JVM's own JIT, not GraalVM's: it needs much less memory -->
-                                <argument>-XX:-UseJVMCICompiler</argument>
                                 <argument>-Dswaswa.webview.data=${project.build.directory}/webview-profile/demo</argument>
                                 <argument>-classpath</argument>
                                 <classpath/>
@@ -170,8 +182,6 @@
                             <arguments>
                                 <argument>--enable-native-access=ALL-UNNAMED</argument>
                                 <argument>-Xmx512m</argument>
-                                <!-- the JVM's own JIT, not GraalVM's: it needs much less memory -->
-                                <argument>-XX:-UseJVMCICompiler</argument>
                                 <argument>-Dswaswa.webview.data=${project.build.directory}/webview-profile/demo</argument>
                                 <argument>-classpath</argument>
                                 <classpath/>

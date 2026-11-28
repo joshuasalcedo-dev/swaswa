@@ -48,7 +48,6 @@
 
     <build>
         <plugins>
-            <!-- mvn -pl swaswa-ffi test-compile exec:exec@showcase: every feature in one window (FfiShowcase, a test source) -->
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>exec-maven-plugin</artifactId>
@@ -68,24 +67,6 @@
                                 <argument>${project.basedir}/src/build/HtmlJava.java</argument>
                                 <argument>${project.basedir}/src/build/html/elements.json</argument>
                                 <argument>${project.build.directory}/generated-sources/html</argument>
-                            </arguments>
-                        </configuration>
-                    </execution>
-                    <execution>
-                        <id>showcase</id>
-                        <goals>
-                            <goal>exec</goal>
-                        </goals>
-                        <configuration>
-                            <executable>java</executable>
-                            <classpathScope>test</classpathScope>
-                            <arguments>
-                                <argument>--enable-native-access=ALL-UNNAMED</argument>
-                                <!-- the showcase's own browser profile, kept between runs (mvn clean empties it) -->
-                                <argument>-Dswaswa.webview.data=${project.build.directory}/webview-profile/showcase</argument>
-                                <argument>-classpath</argument>
-                                <classpath/>
-                                <argument>io.joshuasalcedo.swaswa.ffi.FfiShowcase</argument>
                             </arguments>
                         </configuration>
                     </execution>

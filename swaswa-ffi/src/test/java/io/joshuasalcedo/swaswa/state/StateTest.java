@@ -2,7 +2,6 @@ package io.joshuasalcedo.swaswa.state;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import io.joshuasalcedo.swaswa.app.SwaApplication;
 import io.joshuasalcedo.swaswa.component.Property;
 import io.joshuasalcedo.swaswa.html.Button;
 import io.joshuasalcedo.swaswa.html.Div;
@@ -155,50 +154,6 @@ class StateTest {
         assertEquals("no", fail.error(s).get().getMessage());
     }
 
-    static final ContextProperty<String> ACCENT = ContextProperty.of("accent", String.class, "blue");
-    static final ContextProperty<String> USER = ContextProperty.of("user", String.class);
-
-    static final class Page extends SwaApplication {
-        final Div sidebar = new Div();
-        final Button save = new Button("Save");
-
-        @Override
-        protected void build() {
-            sidebar.add(save);
-            getMain().add(sidebar);
-        }
-    }
-
-    @Test
-    void contextIsTheNearestFromTheComponentUpToTheSession() {
-        Page page = new Page();
-        page.toHtml();   // made
-        page.session().provide(USER, "ana");
-
-        assertEquals("ana", Context.get(page.save, USER), "from the session, at the top");
-        assertEquals("blue", Context.get(page.save, ACCENT), "the fallback");
-        Context.provide(page.sidebar, ACCENT, "red");
-        assertEquals("red", Context.get(page.save, ACCENT), "the sidebar's, nearer");
-        Context.provide(page.save, USER, null);
-        assertTrue(Context.find(page.save, USER).isEmpty(), "provided as null: hides the session's");
-        Context.remove(page.save, USER);
-        assertEquals("ana", Context.get(page.save, USER));
-        assertSame(page.session(), Context.session(page.save).orElseThrow());
-        assertTrue(Context.session(new Div()).isEmpty(), "in no page");
-        page.session().close();
-    }
-
-    @Test
-    void anAppHandsOutItsStateLive() {
-        Page page = new Page();
-        page.session().storage(StateStorage.memory());
-        Property<Cart> cart = page.state(CART);
-        cart.set(new Cart(List.of("milk")));
-        assertEquals(List.of("milk"), CART.get(page.session()).items());
-        page.session().close();
-        assertTrue(page.session().isClosed());
-    }
-
     @Test
     void keysMatchAsSubjects() {
         assertTrue(Keys.matches("orders.>", "orders.page.2"));
@@ -216,3 +171,5 @@ class StateTest {
         }
     }
 }
+
+

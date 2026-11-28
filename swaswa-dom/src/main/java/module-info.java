@@ -5,5 +5,6 @@
  */
 module io.joshuasalcedo.swaswa.dom {
     requires transitive io.joshuasalcedo.swaswa.ffi;
+    requires static io.joshuasalcedo.swaswa.core;
     exports io.joshuasalcedo.swaswa.dom;
 }

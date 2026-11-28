@@ -10,7 +10,7 @@ core-install:
 
 # Every swaswa-ffi feature in one window: windows, title bars, taskbar, the page, dialogs, the system, and its events
 ffi-showcase:
-    mvn -q -B -pl swaswa-ffi test-compile exec:exec@showcase
+    mvn -q -B -pl swaswa-demo test-compile exec:exec@ffi-showcase
 
 # swaswa-webview: an app's own page (plain HTML here) whose requests a Java @WebViewController answers: notes
 webview-showcase:
@@ -42,12 +42,12 @@ shadcn-add-all *names:
 
 # swaswa-ui's desktop controls (the system's look) from Java, Swing-style (UiDemo)
 ui-demo:
-    mvn -q -B -pl swaswa-ffi,swaswa-react,swaswa-ui install -DskipTests
+    mvn -q -B -pl swaswa-demo -am install -DskipTests
     mvn -q -B -pl swaswa-demo compile exec:exec@ui-demo
 
 # swaswa-ui's chat from Java: a ChatService in memory, Ana answers (ChatDemo)
 chat-demo:
-    mvn -q -B -pl swaswa-ffi,swaswa-react,swaswa-ui install -DskipTests
+    mvn -q -B -pl swaswa-demo -am install -DskipTests
     mvn -q -B -pl swaswa-demo compile exec:exec@chat-demo
 
 # swaswa-ui's served files and Java classes again (after changing swaswa-ui/src/build/ui)
@@ -87,3 +87,4 @@ cli-install:
     rm -rf ~/.swaswa
     unzip -q -o swaswa-cli/target/swaswa-cli-*.zip -d ~/.swaswa-tmp && mv ~/.swaswa-tmp/swaswa ~/.swaswa && rm -rf ~/.swaswa-tmp
     @echo "installed: ~/.swaswa/bin/swaswa"
+
