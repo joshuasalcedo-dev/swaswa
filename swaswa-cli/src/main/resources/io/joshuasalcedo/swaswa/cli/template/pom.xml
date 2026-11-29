@@ -38,6 +38,11 @@
             <artifactId>swaswa-core</artifactId>
             <version>${swaswa.version}</version>
         </dependency>
+        <dependency>
+            <groupId>io.joshuasalcedo.swaswa</groupId>
+            <artifactId>swaswa-component</artifactId>
+            <version>${swaswa.version}</version>
+        </dependency>
     </dependencies>
 
     <build>
@@ -110,3 +115,4 @@
         </plugins>
     </build>
 </project>
+

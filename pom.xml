@@ -58,15 +58,20 @@
 
     <modules>
         <module>swaswa-ffi</module>
+        <module>swaswa-html</module>
+        <module>swaswa-css</module>
+        <module>swaswa-javascript</module>
         <module>swaswa-webview</module>
         <module>swaswa-tailwind</module>
         <module>swaswa-dom</module>
         <module>swaswa-react</module>
-        <module>swaswa-shadcn</module>
-        <module>swaswa-ui</module>
         <module>swaswa-core</module>
+        <module>swaswa-component</module>
         <module>swaswa-cli</module>
-        <module>swaswa-demo</module>
+        <module>swaswa-utilities</module>
+        <module>swaswa-generator</module>
+        <module>swaswa-ui</module>
+        <module>swaswa-compiler</module>
     </modules>
 
     <properties>
@@ -93,6 +98,11 @@
             <dependency>
                 <groupId>io.joshuasalcedo.swaswa</groupId>
                 <artifactId>swaswa-core</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.joshuasalcedo.swaswa</groupId>
+                <artifactId>swaswa-utilities</artifactId>
                 <version>${project.version}</version>
             </dependency>
         </dependencies>

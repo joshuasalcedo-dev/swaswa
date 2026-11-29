@@ -1,8 +1,8 @@
 {
-  "name": "swaswa-ui-components",
+  "name": "swaswa-component-features",
   "private": true,
   "type": "module",
-  "description": "swaswa-ui's components (desktop controls that look like the system's own: Windows 11 on Windows, macOS on a Mac), built into the jar by ../build.ts",
+  "description": "Swaswa feature components built into the Java component artifact by ../build.ts",
   "dependencies": {
     "@embedpdf/core": "^2.14.4",
     "@embedpdf/engines": "^2.14.4",

@@ -1,10 +1,10 @@
 {
   "name": "swaswa-react-runtime",
   "private": true,
-  "description": "Makes src/main/resources/io/joshuasalcedo/swaswa/react/react-runtime.js (React, ReactDOM, the bridge to Java): bun install && bun run build. java-gen.ts: typed Java for a component library (bun java-gen.ts <config.json>)",
+  "description": "Builds the React runtime with Node.js and Vite. java-gen.ts generates typed Java wrappers from component props.",
   "type": "module",
   "scripts": {
-    "build": "bun build.ts"
+    "build": "node --experimental-strip-types build.ts"
   },
   "dependencies": {
     "react": "19.3.1",
@@ -13,6 +13,7 @@
   "devDependencies": {
     "@types/react": "19.2.2",
     "@types/react-dom": "19.2.2",
-    "typescript": "6.0.3"
+    "typescript": "6.0.3",
+    "vite": "^8.3.4"
   }
 }

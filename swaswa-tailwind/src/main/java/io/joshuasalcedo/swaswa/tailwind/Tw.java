@@ -1,4 +1,4 @@
-// Generated (src/build/TailwindJava.java) from tailwind.json.gz, kept in the sources: do not edit.
+// Generated (swaswa-utilities/src/build/generator/TailwindJava.java) from tailwind.json.gz, kept in the sources: do not edit.
 // from: 40a5a1f8-4
 package io.joshuasalcedo.swaswa.tailwind;
 

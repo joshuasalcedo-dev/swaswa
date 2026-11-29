@@ -5,6 +5,8 @@ import io.joshuasalcedo.swaswa.ffi.App;
 import io.joshuasalcedo.swaswa.ffi.Closed;
 import io.joshuasalcedo.swaswa.ffi.PageLoad;
 import io.joshuasalcedo.swaswa.ffi.View;
+import io.joshuasalcedo.swaswa.javascript.JavaScriptFile;
+import io.joshuasalcedo.swaswa.javascript.JavaScriptRuntime;
 import io.joshuasalcedo.swaswa.internal.Access;
 import io.joshuasalcedo.swaswa.internal.Json;
 import io.joshuasalcedo.swaswa.internal.Typed;
@@ -272,7 +274,7 @@ public final class Dom {
 
     /** Its runtime in the page (a page loaded anew: again), and the values followed, followed again. */
     private CompletableFuture<Object> install() {
-        CompletableFuture<Object> done = view.eval(RUNTIME);
+        CompletableFuture<Object> done = JavaScriptRuntime.inject(view, JavaScriptFile.inline("swaswa-dom-page.js", RUNTIME));
         watches.forEach((id, w) -> done.thenCompose(ok -> view.eval(watchScript(id, w.kind(), w.arg())))
                 .thenAccept(now -> w.property().set(Boolean.TRUE.equals(now))));
         return done;

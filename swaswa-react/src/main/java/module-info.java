@@ -4,5 +4,6 @@
  */
 module io.joshuasalcedo.swaswa.react {
     requires transitive io.joshuasalcedo.swaswa.ffi;
+    requires transitive io.joshuasalcedo.swaswa.css;
     exports io.joshuasalcedo.swaswa.react;
 }

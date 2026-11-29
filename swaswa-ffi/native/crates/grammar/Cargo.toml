@@ -6,7 +6,7 @@ license = "Apache-2.0"
 description = "Spelling and grammar for webview-4j's text: Harper (harper-core), offline, about a millisecond a message."
 publish = false
 
-# Native (Rust and the webview library's FFI) and, built with `bun run grammar` in core/src/main/ui, WebAssembly
+# Native (Rust and the webview library's FFI) and WebAssembly builds use wasm-bindgen to produce the browser module.
 # for the page (src/web.rs).
 [lib]
 name = "grammar"

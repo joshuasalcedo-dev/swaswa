@@ -52,7 +52,7 @@
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>exec-maven-plugin</artifactId>
                 <executions>
-                    <!-- HTML's elements as typed classes (src/build/HtmlJava.java, a single source file) -->
+                    <!-- HTML's elements as typed classes (shared generator in swaswa-utilities) -->
                     <execution>
                         <id>html-java</id>
                         <phase>generate-sources</phase>
@@ -64,7 +64,7 @@
                             <arguments>
                                 <!-- it reads a small file: a small heap, not the default quarter of the machine -->
                                 <argument>-Xmx64m</argument>
-                                <argument>${project.basedir}/src/build/HtmlJava.java</argument>
+                                <argument>${project.basedir}/../swaswa-utilities/src/build/generator/HtmlJava.java</argument>
                                 <argument>${project.basedir}/src/build/html/elements.json</argument>
                                 <argument>${project.build.directory}/generated-sources/html</argument>
                             </arguments>

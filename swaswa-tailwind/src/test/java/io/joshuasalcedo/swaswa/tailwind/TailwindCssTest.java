@@ -56,6 +56,15 @@ class TailwindCssTest {
     }
 
     @Test
+    void typedUtilitiesAdaptToTheSharedCssFoundation() {
+        io.joshuasalcedo.swaswa.css.foundation.CssFile css = TailwindCssFile.of(Tw.P.P_4, Tw.hover(Tw.Bg.BG_BLUE_500));
+        assertEquals("tailwind-utilities.css", css.name());
+        assertTrue(css.source().contains(".p-4"));
+        assertTrue(css.source().contains(".hover\\:bg-blue-500"));
+        assertTrue(css.source().contains("--spacing"));
+    }
+
+    @Test
     void aLoadedFileGoesThroughTailwindFoundOnTheClassPath() {
         StyleSheet sheet = StyleSheet.load("showcase-test.css");
         String css = sheet.toCss();

@@ -1,19 +1,27 @@
-// bun run build: the runtime (React, ReactDOM, the bridge) into the jar's resources, as one script.
+// node --experimental-strip-types build.ts: the runtime (React, ReactDOM, the bridge) into the jar.
 import { join } from 'node:path';
+import { statSync } from 'node:fs';
+import { build } from 'vite';
 
-const out = join(import.meta.dir, '../main/resources/io/joshuasalcedo/swaswa/react');
-const result = await Bun.build({
-  entrypoints: [join(import.meta.dir, 'runtime.tsx')],
-  format: 'iife',
-  minify: true,
-  target: 'browser',
+const here = import.meta.dirname;
+const out = join(here, '../main/resources/io/joshuasalcedo/swaswa/react');
+await build({
+  configFile: false,
+  root: here,
   define: { 'process.env.NODE_ENV': '"production"' },
-  naming: 'react-runtime.js',
-  outdir: out,
+  esbuild: { jsx: 'automatic' },
+  build: {
+    outDir: out,
+    emptyOutDir: true,
+    minify: true,
+    target: 'es2022',
+    lib: {
+      entry: join(here, 'runtime.tsx'),
+      formats: ['iife'],
+      name: 'SwaswaReact',
+      fileName: () => 'react-runtime.js',
+    },
+  },
 });
-if (!result.success) {
-  for (const log of result.logs) console.error(log);
-  process.exit(1);
-}
-const size = (await Bun.file(join(out, 'react-runtime.js')).arrayBuffer()).byteLength;
+const size = statSync(join(out, 'react-runtime.js')).size;
 console.log(`react-runtime.js: ${(size / 1024).toFixed(0)} KB in ${out}`);

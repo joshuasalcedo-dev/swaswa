@@ -2,7 +2,7 @@
 <!--
   swaswa-shadcn: shadcn/ui's components from Java, typed (a class per component, generated from its TypeScript props),
   drawn by React in the page (swaswa-react). The components, their CSS and their classes are made by src/build
-  (bun build.ts; to add a component, run shadcn add in src/build/ui first) and committed.
+  (Node/Vite build in src/build; to add a component, use shadcn's CLI in src/build/ui first) and committed.
 -->
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
@@ -15,10 +15,15 @@
     </parent>
 
     <artifactId>swaswa-component</artifactId>
-    <name>swaswa-shadcn</name>
-    <description>shadcn/ui from Java: its components, typed, drawn by React in the page.</description>
+    <name>swaswa-component</name>
+    <description>Swa base components, reusable controls, design presets, and UI features.</description>
 
     <dependencies>
+        <dependency>
+            <groupId>io.joshuasalcedo.swaswa</groupId>
+            <artifactId>swaswa-ui</artifactId>
+            <version>${project.version}</version>
+        </dependency>
         <dependency>
             <groupId>io.joshuasalcedo.swaswa</groupId>
             <artifactId>swaswa-core</artifactId>
@@ -30,6 +35,11 @@
             <version>${project.version}</version>
         </dependency>
         <dependency>
+            <groupId>io.joshuasalcedo.swaswa</groupId>
+            <artifactId>swaswa-css</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
             <scope>test</scope>
@@ -37,6 +47,15 @@
     </dependencies>
 
     <build>
+        <resources>
+            <resource><directory>src/main/resources</directory></resource>
+            <resource><directory>target/generated-resources/swaswa-component</directory></resource>
+            <resource>
+                <directory>src/build/ui-feature/ui/src/components</directory>
+                <includes><include>composer-toolbar.css</include></includes>
+                <targetPath>io/joshuasalcedo/swaswa/component/chat/styles</targetPath>
+            </resource>
+        </resources>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -54,3 +73,6 @@
         </plugins>
     </build>
 </project>
+
+
+

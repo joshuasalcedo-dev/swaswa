@@ -6,28 +6,28 @@ import io.joshuasalcedo.swaswa.ffi.Theme;
 import io.joshuasalcedo.swaswa.html.Div;
 import io.joshuasalcedo.swaswa.html.H1;
 import io.joshuasalcedo.swaswa.html.P;
-import io.joshuasalcedo.swaswa.component.badge.ShadcnBadge;
-import io.joshuasalcedo.swaswa.component.button.ShadcnButton;
-import io.joshuasalcedo.swaswa.component.card.ShadcnCard;
-import io.joshuasalcedo.swaswa.component.card.ShadcnCardContent;
-import io.joshuasalcedo.swaswa.component.card.ShadcnCardDescription;
-import io.joshuasalcedo.swaswa.component.card.ShadcnCardFooter;
-import io.joshuasalcedo.swaswa.component.card.ShadcnCardHeader;
-import io.joshuasalcedo.swaswa.component.card.ShadcnCardTitle;
-import io.joshuasalcedo.swaswa.component.dialog.ShadcnDialog;
-import io.joshuasalcedo.swaswa.component.dialog.ShadcnDialogContent;
-import io.joshuasalcedo.swaswa.component.dialog.ShadcnDialogDescription;
-import io.joshuasalcedo.swaswa.component.dialog.ShadcnDialogFooter;
-import io.joshuasalcedo.swaswa.component.dialog.ShadcnDialogHeader;
-import io.joshuasalcedo.swaswa.component.dialog.ShadcnDialogTitle;
-import io.joshuasalcedo.swaswa.component.input.ShadcnInput;
-import io.joshuasalcedo.swaswa.component.label.ShadcnLabel;
-import io.joshuasalcedo.swaswa.component.progress.ShadcnProgress;
-import io.joshuasalcedo.swaswa.component.switch_.ShadcnSwitch;
-import io.joshuasalcedo.swaswa.component.tabs.ShadcnTabs;
-import io.joshuasalcedo.swaswa.component.tabs.ShadcnTabsContent;
-import io.joshuasalcedo.swaswa.component.tabs.ShadcnTabsList;
-import io.joshuasalcedo.swaswa.component.tabs.ShadcnTabsTrigger;
+import io.joshuasalcedo.swaswa.component.base.badge.SwaBadge;
+import io.joshuasalcedo.swaswa.component.base.button.SwaButton;
+import io.joshuasalcedo.swaswa.component.base.card.SwaCard;
+import io.joshuasalcedo.swaswa.component.base.card.SwaCardContent;
+import io.joshuasalcedo.swaswa.component.base.card.SwaCardDescription;
+import io.joshuasalcedo.swaswa.component.base.card.SwaCardFooter;
+import io.joshuasalcedo.swaswa.component.base.card.SwaCardHeader;
+import io.joshuasalcedo.swaswa.component.base.card.SwaCardTitle;
+import io.joshuasalcedo.swaswa.component.base.dialog.SwaDialog;
+import io.joshuasalcedo.swaswa.component.base.dialog.SwaDialogContent;
+import io.joshuasalcedo.swaswa.component.base.dialog.SwaDialogDescription;
+import io.joshuasalcedo.swaswa.component.base.dialog.SwaDialogFooter;
+import io.joshuasalcedo.swaswa.component.base.dialog.SwaDialogHeader;
+import io.joshuasalcedo.swaswa.component.base.dialog.SwaDialogTitle;
+import io.joshuasalcedo.swaswa.component.base.input.SwaInput;
+import io.joshuasalcedo.swaswa.component.base.label.SwaLabel;
+import io.joshuasalcedo.swaswa.component.base.progress.SwaProgress;
+import io.joshuasalcedo.swaswa.component.base.switch_.SwaSwitch;
+import io.joshuasalcedo.swaswa.component.base.tabs.SwaTabs;
+import io.joshuasalcedo.swaswa.component.base.tabs.SwaTabsContent;
+import io.joshuasalcedo.swaswa.component.base.tabs.SwaTabsList;
+import io.joshuasalcedo.swaswa.component.base.tabs.SwaTabsTrigger;
 import io.joshuasalcedo.swaswa.state.Store;
 import io.joshuasalcedo.swaswa.tailwind.Tw;
 
@@ -47,10 +47,10 @@ public class ShadcnDemo extends SwaApplication {
 
     // ---- the parts that change ----
 
-    private final ShadcnInput name = new ShadcnInput();
-    private final ShadcnBadge saved = new ShadcnBadge("0 saved");
-    private final ShadcnProgress progress = new ShadcnProgress();
-    private final ShadcnDialog confirm = new ShadcnDialog();
+    private final SwaInput name = new SwaInput();
+    private final SwaBadge saved = new SwaBadge("0 saved");
+    private final SwaProgress progress = new SwaProgress();
+    private final SwaDialog confirm = new SwaDialog();
     private int count;
 
     @Override
@@ -70,11 +70,11 @@ public class ShadcnDemo extends SwaApplication {
         H1 title = new H1("shadcn/ui, from Java");
         title.cssClass(Tw.Text.TEXT_2XL, Tw.Font.FONT_SEMIBOLD);
 
-        ShadcnSwitch dark = new ShadcnSwitch();
+        SwaSwitch dark = new SwaSwitch();
         dark.checkedProperty().bindBidirectional(state(DARK));
         state(DARK).addListener((was, now) -> setTheme(now ? Theme.DARK : Theme.LIGHT));
 
-        ShadcnLabel darkLabel = new ShadcnLabel("Dark");
+        SwaLabel darkLabel = new SwaLabel("Dark");
 
         Div themes = new Div(darkLabel, dark);
         themes.cssClass(Tw.Flex.FLEX, Tw.Items.ITEMS_CENTER, Tw.Gap.GAP_2);
@@ -85,63 +85,63 @@ public class ShadcnDemo extends SwaApplication {
     }
 
     private void buildOrderCard() {
-        ShadcnCardHeader header = new ShadcnCardHeader(new ShadcnCardTitle("New order"), new ShadcnCardDescription("Who is it for?"));
+        SwaCardHeader header = new SwaCardHeader(new SwaCardTitle("New order"), new SwaCardDescription("Who is it for?"));
 
-        ShadcnLabel label = new ShadcnLabel("Customer");
+        SwaLabel label = new SwaLabel("Customer");
         name.setPlaceholder("Ana Reyes");
 
         Div field = new Div(label, name);
         field.cssClass(Tw.Flex.FLEX, Tw.Flex.FLEX_COL, Tw.Gap.GAP_2);
 
         progress.setValue(0);
-        ShadcnCardContent content = new ShadcnCardContent(field, progress);
+        SwaCardContent content = new SwaCardContent(field, progress);
         content.cssClass(Tw.Flex.FLEX, Tw.Flex.FLEX_COL, Tw.Gap.GAP_4);
 
-        ShadcnButton save = new ShadcnButton("Save");
+        SwaButton save = new SwaButton("Save");
         save.onClick(e -> saveOrder());
 
-        ShadcnButton delete = new ShadcnButton("Delete…");
-        delete.setVariant(ShadcnButton.Variant.OUTLINE);
+        SwaButton delete = new SwaButton("Delete…");
+        delete.setVariant(SwaButton.Variant.OUTLINE);
         delete.onClick(e -> confirm.openProperty().set(true));
 
-        ShadcnCardFooter footer = new ShadcnCardFooter(save, delete, saved);
+        SwaCardFooter footer = new SwaCardFooter(save, delete, saved);
         footer.cssClass(Tw.Gap.GAP_2);
 
-        getMain().add(new ShadcnCard(header, content, footer));
+        getMain().add(new SwaCard(header, content, footer));
     }
 
     private void buildTabs() {
-        ShadcnTabsList list = new ShadcnTabsList(open("open", "Open"), open("shipped", "Shipped"));
+        SwaTabsList list = new SwaTabsList(open("open", "Open"), open("shipped", "Shipped"));
 
-        ShadcnTabs tabs = new ShadcnTabs(list, panel("open", "Three orders wait to be shipped."), panel("shipped", "Ten went out this week."));
+        SwaTabs tabs = new SwaTabs(list, panel("open", "Three orders wait to be shipped."), panel("shipped", "Ten went out this week."));
         tabs.setValue("open");
         getMain().add(tabs);
     }
 
-    private ShadcnTabsTrigger open(String value, String text) {
-        ShadcnTabsTrigger trigger = new ShadcnTabsTrigger(text);
+    private SwaTabsTrigger open(String value, String text) {
+        SwaTabsTrigger trigger = new SwaTabsTrigger(text);
         trigger.setValue(value);
         return trigger;
     }
 
-    private ShadcnTabsContent panel(String value, String text) {
-        ShadcnTabsContent panel = new ShadcnTabsContent(new P(text));
+    private SwaTabsContent panel(String value, String text) {
+        SwaTabsContent panel = new SwaTabsContent(new P(text));
         panel.setValue(value);
         return panel;
     }
 
     private void buildConfirm() {
-        ShadcnDialogHeader header = new ShadcnDialogHeader(new ShadcnDialogTitle("Delete the order?"), new ShadcnDialogDescription("It cannot be undone."));
+        SwaDialogHeader header = new SwaDialogHeader(new SwaDialogTitle("Delete the order?"), new SwaDialogDescription("It cannot be undone."));
 
-        ShadcnButton cancel = new ShadcnButton("Cancel");
-        cancel.setVariant(ShadcnButton.Variant.OUTLINE);
+        SwaButton cancel = new SwaButton("Cancel");
+        cancel.setVariant(SwaButton.Variant.OUTLINE);
         cancel.onClick(e -> confirm.openProperty().set(false));
 
-        ShadcnButton delete = new ShadcnButton("Delete");
-        delete.setVariant(ShadcnButton.Variant.DESTRUCTIVE);
+        SwaButton delete = new SwaButton("Delete");
+        delete.setVariant(SwaButton.Variant.DESTRUCTIVE);
         delete.onClick(e -> deleteOrder());
 
-        confirm.add(new ShadcnDialogContent(header, new ShadcnDialogFooter(cancel, delete)));
+        confirm.add(new SwaDialogContent(header, new SwaDialogFooter(cancel, delete)));
         getMain().add(confirm);
     }
 
@@ -163,3 +163,5 @@ public class ShadcnDemo extends SwaApplication {
         confirm.openProperty().set(false);
     }
 }
+
+

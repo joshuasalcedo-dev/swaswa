@@ -3,7 +3,7 @@ import * as React from "react"
 /*
  * Spelling and grammar in the page: Harper (crates/grammar) as WebAssembly, offline, about a millisecond a message.
  * The module is large (its dictionary): it loads the first time something is checked. Build it with
- * `bun run grammar` (cargo + wasm-bindgen, into src/grammar/).
+ * Cargo and wasm-bindgen build the grammar module into src/grammar/.
  */
 
 /** One thing to fix: where (UTF-16, as JavaScript counts), which rule, what kind, what it says, what could go there. */

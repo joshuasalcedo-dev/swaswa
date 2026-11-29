@@ -5,7 +5,7 @@
 //   preflight Tailwind's reset, for a page that wants it
 // into ../main/resources/io/joshuasalcedo/swaswa/tailwind/tailwind.json.gz (committed: run again only to update Tailwind).
 //
-//   cd src/build && bun install && bun tailwind-data.ts
+//   cd src/build && npm install && npm run build
 
 import * as fs from "node:fs"
 import * as path from "node:path"

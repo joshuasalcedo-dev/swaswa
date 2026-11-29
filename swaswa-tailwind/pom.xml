@@ -4,9 +4,9 @@
   the CSS of the classes its components use, and only those, written in Java from Tailwind's own data (the default
   theme): no Node and no Tailwind build for an app.
 
-  The data (src/main/resources/.../tailwind.json.gz) is committed; to update Tailwind: cd src/build && bun install &&
-  bun tailwind-data.ts. The typed classes (src/main/java/.../Tw.java, committed, so an IDE has them with no build) are made from it by
-  src/build/TailwindJava.java, which the build runs: it writes Tw.java again only when the data changes.
+  The data (src/main/resources/.../tailwind.json.gz) is committed; to update Tailwind: cd src/build && npm install && npm run build.
+  The typed classes (src/main/java/.../Tw.java, committed, so an IDE has them with no build) are made from it by
+  swaswa-utilities/src/build/generator/TailwindJava.java, which the build runs: it writes Tw.java again only when the data changes.
 -->
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
@@ -28,6 +28,11 @@
             <artifactId>swaswa-ffi</artifactId>
         </dependency>
         <dependency>
+            <groupId>io.joshuasalcedo.swaswa</groupId>
+            <artifactId>swaswa-css</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
             <scope>test</scope>
@@ -36,7 +41,7 @@
 
     <build>
         <plugins>
-            <!-- Tw: every class typed, from the data (src/build/TailwindJava.java): into the sources, only when the data changed -->
+            <!-- Tw: every class typed, from the shared generator: into the sources, only when the data changed -->
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>exec-maven-plugin</artifactId>
@@ -51,7 +56,7 @@
                             <executable>java</executable>
                             <arguments>
                                 <argument>-Xmx128m</argument>
-                                <argument>${project.basedir}/src/build/TailwindJava.java</argument>
+                                <argument>${project.basedir}/../swaswa-utilities/src/build/generator/TailwindJava.java</argument>
                                 <argument>${project.basedir}/src/main/resources/io/joshuasalcedo/swaswa/tailwind/tailwind.json.gz</argument>
                                 <argument>${project.basedir}/src/main/java</argument>
                             </arguments>

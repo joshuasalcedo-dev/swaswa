@@ -6,5 +6,6 @@
 module io.joshuasalcedo.swaswa.dom {
     requires transitive io.joshuasalcedo.swaswa.ffi;
     requires static io.joshuasalcedo.swaswa.core;
+    requires io.joshuasalcedo.swaswa.javascript;
     exports io.joshuasalcedo.swaswa.dom;
 }

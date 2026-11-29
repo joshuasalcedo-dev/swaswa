@@ -4,6 +4,7 @@
  */
 module io.joshuasalcedo.swaswa.tailwind {
     requires transitive io.joshuasalcedo.swaswa.ffi;
+    requires transitive io.joshuasalcedo.swaswa.css;
     exports io.joshuasalcedo.swaswa.tailwind;
     // a style sheet loaded with it on the class path: Tailwind's @apply, @theme and @utility done
     provides io.joshuasalcedo.swaswa.css.CssProcessor with io.joshuasalcedo.swaswa.tailwind.TailwindProcessor;

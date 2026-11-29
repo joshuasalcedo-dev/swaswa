@@ -2,7 +2,7 @@
 <!--
   swaswa-react: real React components in a view's page, used from Java as components (create, set, add): their props
   typed, their events back as Java events, a value the person changes kept in Java. React itself is in the jar
-  (src/main/resources/.../react-runtime.js, made by src/build: bun install && bun run build): no Node for an app.
+  (src/main/resources/.../react-runtime.js, made by src/build with Node.js, npm and Vite): no Node for an app.
 -->
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
@@ -22,6 +22,11 @@
         <dependency>
             <groupId>io.joshuasalcedo.swaswa</groupId>
             <artifactId>swaswa-ffi</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.joshuasalcedo.swaswa</groupId>
+            <artifactId>swaswa-css</artifactId>
+            <version>${project.version}</version>
         </dependency>
         <dependency>
             <groupId>org.junit.jupiter</groupId>

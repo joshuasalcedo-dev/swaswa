@@ -17,7 +17,10 @@ import io.joshuasalcedo.swaswa.html.Document;
 import io.joshuasalcedo.swaswa.html.Footer;
 import io.joshuasalcedo.swaswa.html.Header;
 import io.joshuasalcedo.swaswa.html.HtmlElement;
+import io.joshuasalcedo.swaswa.html.HtmlDocument;
 import io.joshuasalcedo.swaswa.html.Main;
+import io.joshuasalcedo.swaswa.html.MetaName;
+import io.joshuasalcedo.swaswa.html.MetaTag;
 import io.joshuasalcedo.swaswa.html.Nav;
 import io.joshuasalcedo.swaswa.html.Node;
 import java.io.IOException;
@@ -25,7 +28,6 @@ import java.lang.reflect.Constructor;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -71,7 +73,7 @@ public abstract class SwaApplication extends HtmlElement<SwaApplication> impleme
     private String title = getClass().getSimpleName();
     private String lang = "en";
     private String description;
-    private final Map<String, String> meta = new LinkedHashMap<>();
+    private final Map<MetaName, String> meta = new LinkedHashMap<>();
     private Theme theme = Theme.SYSTEM;
     private final List<StyleSheet> styleSheets = new CopyOnWriteArrayList<>();
     private List<String> args = List.of();
@@ -223,13 +225,21 @@ public abstract class SwaApplication extends HtmlElement<SwaApplication> impleme
 
     /** A {@code <meta name content>} ({@code "author"}, {@code "theme-color"}...); null takes it off. */
     public synchronized SwaApplication putMeta(String name, String content) {
+        return putMeta(MetaName.of(name), content);
+    }
+
+    /** Adds or removes metadata using a validated typed name. */
+    public synchronized SwaApplication putMeta(MetaName name, String content) {
+        Objects.requireNonNull(name, "name");
         if (content == null) meta.remove(name);
-        else meta.put(Objects.requireNonNull(name, "name"), content);
+        else meta.put(name, content);
         return this;
     }
 
     public synchronized Map<String, String> getMeta() {
-        return Collections.unmodifiableMap(new LinkedHashMap<>(meta));
+        Map<String, String> result = new LinkedHashMap<>();
+        meta.forEach((name, content) -> result.put(name.value(), content));
+        return Collections.unmodifiableMap(result);
     }
 
     /** Light, dark, or the system's ({@code color-scheme}, and its window's): {@code Style.lightDark} colours follow. */
@@ -277,9 +287,11 @@ public abstract class SwaApplication extends HtmlElement<SwaApplication> impleme
     @Override
     public synchronized String toHtml() {
         made();   // a page not yet made (no window: for the web) is made first
-        StringBuilder b = new StringBuilder("<!doctype html>\n<html lang=\"").append(escape(lang)).append("\" style=\"color-scheme: ")
-                .append(scheme(theme)).append("\">\n<head>").append(head()).append("</head>\n");
-        return b.append(super.toHtml()).append("\n</html>\n").toString();
+        HtmlDocument page = new HtmlDocument(this).title(title).lang(lang).theme(theme);
+        if (description != null) page.metadata(new MetaTag(MetaName.DESCRIPTION, description));
+        meta.forEach((name, content) -> page.metadata(new MetaTag(name, content)));
+        styleSheets.forEach(page::styleSheet);
+        return page.render();
     }
 
     /** Writes its document to {@code directory/index.html}, for the web; returns that file. */
@@ -288,29 +300,6 @@ public abstract class SwaApplication extends HtmlElement<SwaApplication> impleme
         Path file = directory.resolve("index.html");
         Files.writeString(file, toHtml(), StandardCharsets.UTF_8);
         return file;
-    }
-
-    private String head() {
-        StringBuilder h = new StringBuilder("<meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">");
-        h.append("<title>").append(escape(title)).append("</title>");
-        if (description != null) h.append("<meta name=\"description\" content=\"").append(escape(description)).append("\">");
-        meta.forEach((n, c) -> h.append("<meta name=\"").append(escape(n)).append("\" content=\"").append(escape(c)).append("\">"));
-        // as its window has them: each sheet after what it requires, then the typed classes' bases and rules, in their order
-        java.util.Set<StyleSheet> written = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
-        for (StyleSheet sheet : styleSheets) style(sheet, written, h);
-        java.util.Map<String, io.joshuasalcedo.swaswa.css.CssClass> used = new LinkedHashMap<>();
-        typed(this, used);
-        List<io.joshuasalcedo.swaswa.css.CssClass> ordered = new ArrayList<>(used.values());
-        ordered.sort(java.util.Comparator.comparingLong(io.joshuasalcedo.swaswa.css.CssClass::order));   // stable: then first use
-        StringBuilder rules = new StringBuilder();
-        for (io.joshuasalcedo.swaswa.css.CssClass c : ordered) {
-            String css = c.css();
-            if (css == null) continue;
-            if (c.base() != null) style(c.base(), written, h);
-            rules.append(css).append('\n');
-        }
-        if (!rules.isEmpty()) h.append("<style>").append(rules).append("</style>");
-        return h.toString();
     }
 
     private boolean made;
@@ -329,30 +318,6 @@ public abstract class SwaApplication extends HtmlElement<SwaApplication> impleme
         } catch (Exception e) {
             throw new IllegalStateException(getClass().getSimpleName() + " did not start: " + e.getMessage(), e);
         }
-    }
-
-    private static void style(StyleSheet sheet, java.util.Set<StyleSheet> written, StringBuilder h) {
-        if (!written.add(sheet)) return;
-        for (StyleSheet first : sheet.requires()) style(first, written, h);
-        h.append("<style>").append(sheet.toCss()).append("</style>");
-    }
-
-    private static void typed(Node node, java.util.Map<String, io.joshuasalcedo.swaswa.css.CssClass> used) {
-        if (!(node instanceof HtmlElement<?> element)) return;
-        for (io.joshuasalcedo.swaswa.css.CssClass c : element.getTypedCssClasses()) used.putIfAbsent(c.className(), c);
-        for (Node child : element.getComponents()) typed(child, used);
-    }
-
-    private static String scheme(Theme theme) {
-        return switch (theme) {
-            case LIGHT -> "light";
-            case DARK -> "dark";
-            case SYSTEM -> "light dark";
-        };
-    }
-
-    private static String escape(String text) {
-        return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;");
     }
 
     // ---- running ----

@@ -3,6 +3,7 @@ package io.joshuasalcedo.swaswa.component.design;
 import java.util.Map;
 import java.util.Objects;
 import java.util.ServiceLoader;
+import io.joshuasalcedo.swaswa.css.foundation.CssTokens;
 
 /** Immutable application-wide visual configuration. Requested style and color mode can be changed independently. */
 public record DesignSpec(DesignStyle style, ColorMode colorMode) {
@@ -44,6 +45,13 @@ public record DesignSpec(DesignStyle style, ColorMode colorMode) {
             if (provider.supports(resolved)) return provider.tokens(resolved).forMode(colorMode);
         }
         return fallback(resolved).forMode(colorMode);
+    }
+
+    /** The active preset and mode expressed using the shared CSS foundation token contract. */
+    public CssTokens cssTokens() {
+        CssTokens values = CssTokens.empty();
+        for (Map.Entry<String, String> token : tokens().entrySet()) values = values.with(token.getKey(), token.getValue());
+        return values;
     }
 
     private static DesignTokens fallback(DesignStyle style) {

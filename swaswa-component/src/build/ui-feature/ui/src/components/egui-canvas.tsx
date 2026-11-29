@@ -6,7 +6,7 @@ import { useNative } from "./provider"
 /*
  * An egui-4j component (crates/egui-4j): drawn by egui on a canvas, for what the DOM is slow at (charts that
  * stream, editors that draw). The module is large (wasm): it loads the first time an EguiCanvas is shown.
- * Build it with `bun run egui` (cargo + wasm-bindgen, into src/egui4j/).
+ * Cargo and wasm-bindgen build it into src/egui4j/.
  */
 
 type Module = typeof import("../egui4j/egui4j")

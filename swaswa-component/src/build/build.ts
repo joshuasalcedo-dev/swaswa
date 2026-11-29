@@ -1,4 +1,4 @@
-// bun build.ts: shadcn/ui's components (ui/src/components/ui, added with `bunx --bun shadcn@latest add <name>` in ui)
+// node --experimental-strip-types build.ts: shadcn/ui components into the jar and Java API.
 // into the jar as one script (their CSS in it), and their typed Java classes into src/main/java.
 //   1. an entry that registers every exported component with the page's React runtime
 //   2. vite (Tailwind's plugin compiles their classes; React stays the page's)
@@ -6,8 +6,9 @@
 //   4. swaswa-react's java-gen: a Java class per component, from its TypeScript props
 import { join } from 'node:path';
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 
-const here = import.meta.dir;
+const here = import.meta.dirname;
 const ui = join(here, 'ui');
 const components = join(ui, 'src/components/ui');
 const files = readdirSync(components).filter((f) => f.endsWith('.tsx')).sort();
@@ -38,8 +39,9 @@ new MutationObserver(follow).observe(root, { attributes: true, attributeFilter: 
 `);
 
 // 2. vite
-const vite = Bun.spawnSync(['bunx', '--bun', 'vite', 'build', '--config', 'vite.swaswa.ts', '--logLevel', 'warn'], { cwd: ui, stdout: 'inherit', stderr: 'inherit' });
-if (vite.exitCode !== 0) process.exit(vite.exitCode ?? 1);
+const vite = spawnSync(process.execPath, [join(ui, 'node_modules/vite/bin/vite.js'), 'build', '--config', 'vite.swaswa.ts', '--logLevel', 'warn'], { cwd: ui, stdio: 'inherit' });
+if (vite.error) throw vite.error;
+if (vite.status !== 0) process.exit(vite.status ?? 1);
 
 // 3. one script, its CSS inside
 const dist = join(ui, 'dist-swaswa');
@@ -51,8 +53,9 @@ writeFileSync(join(out, 'components.js'), `(()=>{const s=document.createElement(
 console.log(`components.js: ${files.length} files, ${(js.length / 1024).toFixed(0)} KB of script, ${(css.length / 1024).toFixed(0)} KB of CSS`);
 
 // 4. the Java
-const gen = Bun.spawnSync(['bun', join(here, '../../../swaswa-react/src/build/java-gen.ts'), join(here, 'java-gen.json')], { stdout: 'inherit', stderr: 'inherit' });
-process.exit(gen.exitCode ?? 0);
+const gen = spawnSync(process.execPath, ['--experimental-strip-types', join(here, '../../../swaswa-react/src/build/java-gen.ts'), join(here, 'java-gen.json')], { stdio: 'inherit' });
+if (gen.error) throw gen.error;
+process.exit(gen.status ?? 1);
 
 
 

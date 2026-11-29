@@ -3,6 +3,8 @@ package io.joshuasalcedo.swaswa.react;
 import static org.junit.jupiter.api.Assertions.*;
 
 import io.joshuasalcedo.swaswa.component.Property;
+import io.joshuasalcedo.swaswa.css.foundation.CssFile;
+import io.joshuasalcedo.swaswa.css.foundation.CssTokens;
 import io.joshuasalcedo.swaswa.ffi.App;
 import io.joshuasalcedo.swaswa.ffi.View;
 import io.joshuasalcedo.swaswa.ffi.WindowOptions;
@@ -141,6 +143,23 @@ class ReactTest {
             doc.body().remove(counter);
             doc.flush().join();
             assertEquals(Boolean.FALSE, until(() -> js(view, "!!document.getElementById('counter')"), Boolean.FALSE::equals), "unmounted");
+        }
+    }
+
+    @Test
+    void foundationTokensStyleAReactComponentInTheLivePage() throws Exception {
+        try (App app = App.start()) {
+            View view = page(app, "swaswa test: react shared design tokens");
+            Document doc = Document.of(view);
+            CssTokens tokens = CssTokens.empty().with("--color-accent", "rgb(23, 91, 164)");
+            CssFile theme = CssFile.of("react-theme.css", tokens.css() + "body { background-color: var(--color-accent) !important; }");
+            React.installStyles(view, theme).join();
+            assertEquals("rgb(23, 91, 164)", until(() -> js(view, "getComputedStyle(document.documentElement).getPropertyValue('--color-accent').trim()"), "rgb(23, 91, 164)"::equals));
+            Counter counter = new Counter("Styled");
+            doc.body().add(counter);
+            doc.flush().join();
+            assertEquals("rgb(23, 91, 164)", until(() -> js(view, "getComputedStyle(document.body).backgroundColor"), "rgb(23, 91, 164)"::equals));
+            assertEquals(Boolean.TRUE, js(view, "!!document.getElementById('counter')"));
         }
     }
 

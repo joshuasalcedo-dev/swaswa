@@ -66,7 +66,7 @@ public abstract class SwaDesignApplication extends SwaApplication {
         setAttribute("data-design-style", cssName(designSpec.style()));
         setAttribute("data-resolved-design-style", cssName(designSpec.resolvedStyle()));
         setAttribute("data-color-mode", designSpec.colorMode().name().toLowerCase(java.util.Locale.ROOT));
-        Map<String, String> tokens = designSpec.tokens();
+        Map<String, String> tokens = designSpec.cssTokens().values();
         for (String token : appliedTokens) if (!tokens.containsKey(token)) getStyle().set(token, null);
         tokens.forEach((name, value) -> getStyle().set(name, value));
         appliedTokens = Set.copyOf(tokens.keySet());

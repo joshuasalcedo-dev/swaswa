@@ -4,12 +4,10 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
-import java.util.regex.Pattern;
+import io.joshuasalcedo.swaswa.css.foundation.CssToken;
 
 /** Root CSS variables supplied by a design preset, with independent light and dark palettes. */
 public record DesignTokens(Map<String, String> light, Map<String, String> dark) {
-    private static final Pattern NAME = Pattern.compile("--[A-Za-z0-9_-]+");
-
     public DesignTokens {
         light = validated(light);
         dark = validated(dark);
@@ -33,11 +31,9 @@ public record DesignTokens(Map<String, String> light, Map<String, String> dark) 
         Objects.requireNonNull(source, "tokens");
         Map<String, String> result = new LinkedHashMap<>();
         source.forEach((name, value) -> {
-            if (name == null || !NAME.matcher(name).matches()) throw new IllegalArgumentException("invalid design token: " + name);
             Objects.requireNonNull(value, "token value");
-            if (value.indexOf(';') >= 0 || value.indexOf('{') >= 0 || value.indexOf('}') >= 0 || value.contains("/*"))
-                throw new IllegalArgumentException("invalid CSS value for " + name);
-            result.put(name, value.strip());
+            CssToken token = new CssToken(name, value.strip());
+            result.put(token.name(), token.value());
         });
         return Collections.unmodifiableMap(result);
     }

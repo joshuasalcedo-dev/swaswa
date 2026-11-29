@@ -4,17 +4,17 @@ import io.joshuasalcedo.swaswa.app.SwaApplication;
 import io.joshuasalcedo.swaswa.ffi.WindowOptions;
 import io.joshuasalcedo.swaswa.html.Div;
 import io.joshuasalcedo.swaswa.state.Store;
-import io.joshuasalcedo.swaswa.ui.button.UiButton;
-import io.joshuasalcedo.swaswa.ui.codeeditor.UiCodeEditor;
-import io.joshuasalcedo.swaswa.ui.progressbar.UiProgressBar;
-import io.joshuasalcedo.swaswa.ui.statusbar.UiStatusBar;
-import io.joshuasalcedo.swaswa.ui.statusbar.UiStatusItem;
-import io.joshuasalcedo.swaswa.ui.switch_.UiSwitch;
-import io.joshuasalcedo.swaswa.ui.text.UiText;
-import io.joshuasalcedo.swaswa.ui.text.UiTextField;
-import io.joshuasalcedo.swaswa.ui.toolbar.UiToolbar;
-import io.joshuasalcedo.swaswa.ui.toolbar.UiToolbarButton;
-import io.joshuasalcedo.swaswa.ui.toolbar.UiToolbarSpacer;
+import io.joshuasalcedo.swaswa.component.base.button.SwaButton;
+import io.joshuasalcedo.swaswa.component.codeeditor.SwaCodeEditor;
+import io.joshuasalcedo.swaswa.component.base.progressbar.SwaProgressBar;
+import io.joshuasalcedo.swaswa.component.base.statusbar.SwaStatusBar;
+import io.joshuasalcedo.swaswa.component.base.statusbar.SwaStatusItem;
+import io.joshuasalcedo.swaswa.component.base.switch_.SwaSwitch;
+import io.joshuasalcedo.swaswa.component.base.text.SwaText;
+import io.joshuasalcedo.swaswa.component.base.text.SwaTextField;
+import io.joshuasalcedo.swaswa.component.base.toolbar.SwaToolbar;
+import io.joshuasalcedo.swaswa.component.base.toolbar.SwaToolbarButton;
+import io.joshuasalcedo.swaswa.component.base.toolbar.SwaToolbarSpacer;
 
 /**
  * swaswa-ui's demo: desktop controls that look like the system's own (Windows 11 here, macOS on a Mac), made like a
@@ -32,9 +32,9 @@ public class UiDemo extends SwaApplication {
 
     // ---- the parts that change ----
 
-    private final UiTextField customer = new UiTextField();
-    private final UiProgressBar progress = new UiProgressBar();
-    private final UiStatusItem status = new UiStatusItem("Ready");
+    private final SwaTextField customer = new SwaTextField();
+    private final SwaProgressBar progress = new SwaProgressBar();
+    private final SwaStatusItem status = new SwaStatusItem("Ready");
     private int saved;
 
     @Override
@@ -54,36 +54,36 @@ public class UiDemo extends SwaApplication {
     // ---- the window, part by part ----
 
     private void buildToolbar() {
-        UiToolbarButton save = new UiToolbarButton();
+        SwaToolbarButton save = new SwaToolbarButton();
         save.setLabel("Save");
         save.onClick(e -> saveOrder());
 
-        UiToolbarButton clear = new UiToolbarButton();
+        SwaToolbarButton clear = new SwaToolbarButton();
         clear.setLabel("Clear");
         clear.onClick(e -> clearOrder());
 
-        UiToolbar toolbar = new UiToolbar(new UiText("Orders"), new UiToolbarSpacer(), save, clear);
+        SwaToolbar toolbar = new SwaToolbar(new SwaText("Orders"), new SwaToolbarSpacer(), save, clear);
         getHeader().add(toolbar);
     }
 
     private void buildForm() {
-        UiText title = new UiText("New order");
-        title.setVariant(UiText.Variant.TITLE);
+        SwaText title = new SwaText("New order");
+        title.setVariant(SwaText.Variant.TITLE);
 
         customer.setLabel("Customer");
         customer.setPlaceholder("Ana Reyes");
 
-        UiSwitch notify = new UiSwitch();
-        notify.setLabel("Tell me when it ships");
+        SwaSwitch notify = new SwaSwitch();
+        Div notifyOption = new Div(new SwaText("Tell me when it ships"), notify);
         notify.checkedProperty().bindBidirectional(state(NOTIFY));
 
-        UiButton send = new UiButton("Save order");
-        send.setVariant(UiButton.Variant.ACCENT);
+        SwaButton send = new SwaButton("Save order");
+        send.setVariant(SwaButton.Variant.DEFAULT);
         send.onClick(e -> saveOrder());
 
         progress.setValue(0);
 
-        Div form = new Div(title, customer, notify, progress, send);
+        Div form = new Div(title, customer, notifyOption, progress, send);
         form.getStyle().set(io.joshuasalcedo.swaswa.css.CssProperty.DISPLAY, "grid");
         form.getStyle().set(io.joshuasalcedo.swaswa.css.CssProperty.GAP, "12px");
         form.getStyle().set(io.joshuasalcedo.swaswa.css.CssProperty.PADDING, "20px");
@@ -92,7 +92,7 @@ public class UiDemo extends SwaApplication {
     }
 
     private void buildEditor() {
-        UiCodeEditor notes = new UiCodeEditor();
+        SwaCodeEditor notes = new SwaCodeEditor();
         notes.setFileName("order.json");
         notes.setValue("{\n  \"customer\": \"Ana Reyes\",\n  \"items\": 3\n}\n");
         notes.setHeight("220px");
@@ -103,7 +103,7 @@ public class UiDemo extends SwaApplication {
     }
 
     private void buildStatusBar() {
-        getFooter().add(new UiStatusBar(status));
+        getFooter().add(new SwaStatusBar(status));
     }
 
     // ---- what the buttons do ----
@@ -121,3 +121,6 @@ public class UiDemo extends SwaApplication {
         status.setText("Ready");
     }
 }
+
+
+

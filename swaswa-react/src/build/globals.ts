@@ -2,8 +2,12 @@
 // (window.__swaswaReact), not from the bundle, so every library shares the one React.
 //
 //   import { reactGlobals } from '<swaswa-react>/src/build/globals.ts';
-//   await Bun.build({ entrypoints: ['library.tsx'], plugins: [reactGlobals], format: 'iife', ... });
-import type { BunPlugin } from 'bun';
+//   await build({ entryPoints: ['library.tsx'], plugins: [reactGlobals], bundle: true, ... });
+type PluginBuild = {
+  onResolve(options: { filter: RegExp }, callback: (args: { path: string }) => { path: string; namespace: string }): void;
+  onLoad(options: { filter: RegExp; namespace: string }, callback: (args: { path: string }) => { contents: string; loader: 'js' }): void;
+};
+type BundlerPlugin = { name: string; setup(build: PluginBuild): void };
 
 const shared: Record<string, string> = {
   'react': 'React',
@@ -13,7 +17,7 @@ const shared: Record<string, string> = {
   'react/jsx-dev-runtime': 'JsxRuntime',
 };
 
-export const reactGlobals: BunPlugin = {
+export const reactGlobals: BundlerPlugin = {
   name: 'swaswa-react-globals',
   setup(build) {
     const filter = new RegExp('^(' + Object.keys(shared).map((k) => k.replace(/[/-]/g, '\\$&')).join('|') + ')$');
